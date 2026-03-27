@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浙工大生物硕士考研可行性分析报告 | ZJUT Biology Master Analysis</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Tailwind Configuration for Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brand: {
+                            light: '#e0e7ff',
+                            DEFAULT: '#4f46e5', // Indigo 600
+                            dark: '#3730a3',
+                        },
+                        accent: {
+                            DEFAULT: '#10b981', // Emerald 500
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chosen Palette: Warm Neutrals with Indigo and Emerald Accents */
+        body {
+            background-color: #fafaf9; /* stone-50 */
+            color: #292524; /* stone-800 */
+        }
+
+        /* Critical Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+                max-width: 100%;
+            }
+        }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center font-bold text-xl text-brand-dark">
+                    🎓 考研决策分析系统
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#overview" class="hover:text-brand transition-colors">背景概览</a>
+                    <a href="#interactive-model" class="hover:text-brand transition-colors">核心量化模型</a>
+                    <a href="#career-data" class="hover:text-brand transition-colors">就业与薪资</a>
+                    <a href="#life-prospects" class="hover:text-brand transition-colors">就读体验与前景</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div class="text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-stone-900 mb-4">
+                从<span class="text-brand">赣南师范</span>到<span class="text-accent">浙工大</span>
+            </h1>
+            <h2 class="text-xl md:text-2xl font-medium text-stone-600 mb-8">
+                生物科学本科 ➔ 生物学/生物工程全日制硕士 性价比综合测评
+            </h2>
+            <p class="max-w-2xl mx-auto text-lg text-stone-500">
+                本报告旨在通过量化指标、行业数据与地域优势分析，帮助您表妹客观评估报考浙江工业大学的难度、收益与未来发展潜力。
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Overview -->
+        <section id="overview" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 p-6 md:p-10">
+                <h3 class="text-2xl font-bold text-stone-800 mb-4">📍 跃迁背景分析</h3>
+                <p class="text-stone-600 mb-6 leading-relaxed">
+                    <strong>目的说明：</strong> 本节明确了考研的起点与终点。生物专业常被称为“天坑”，但其核心在于“学历门槛”与“地域产业”。从江西的区域性师范院校跨越到长三角核心城市杭州的省属重点工科院校，是一次极具战略意义的跳板。
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-stone-50 rounded-xl p-6 border-l-4 border-stone-300">
+                        <div class="text-2xl mb-2">🏫 起点：赣南师范大学</div>
+                        <ul class="space-y-2 text-stone-600 mt-4">
+                            <li>▪️ <strong>层次：</strong> 区域性普通本科（部分省份二本/一本）</li>
+                            <li>▪️ <strong>专业属性：</strong> 生物科学（师范类偏基础）</li>
+                            <li>▪️ <strong>直接就业：</strong> 中学教师竞争激烈，企业研发岗学历受限，多为教培或转行。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand-light rounded-xl p-6 border-l-4 border-brand">
+                        <div class="text-2xl mb-2">🎯 目标：浙江工业大学</div>
+                        <ul class="space-y-2 text-stone-700 mt-4">
+                            <li>▪️ <strong>层次：</strong> 浙江省属重点，“双非”中的战斗机，地域认可度极高。</li>
+                            <li>▪️ <strong>专业优势：</strong> 生物工程/化工是其传统强势学科，产学研结合紧密。</li>
+                            <li>▪️ <strong>地域红利：</strong> 杭州拥有“医药港小镇”等庞大生物医药产业集群。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Model -->
+        <section id="interactive-model" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h3 class="text-2xl font-bold text-stone-800 mb-4">⚙️ 核心量化评估模型 (动态测评)</h3>
+            <p class="text-stone-600 mb-8 leading-relaxed">
+                <strong>互动说明：</strong> 下方左侧为“权重调节器”，每个人对读研的诉求不同（有人看重薪资，有人看重上岸概率）。<strong>请拖动滑块</strong>，调整各项指标在您表妹心中的重要程度。右侧的雷达图和最终“综合性价比评分”会根据您的调整实时演算。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Weight Controls (Left) -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <div class="flex justify-between items-end mb-6">
+                        <h4 class="text-lg font-bold text-stone-800">自定义评估权重</h4>
+                        <button id="resetWeightsBtn" class="text-sm text-brand hover:underline">恢复默认</button>
+                    </div>
+                    
+                    <div class="space-y-5" id="sliders-container">
+                        <!-- Sliders injected via JS -->
+                    </div>
+
+                    <div class="mt-8 p-4 bg-stone-50 rounded-xl border border-stone-200 text-center">
+                        <div class="text-sm text-stone-500 mb-1">当前综合性价比得分</div>
+                        <div class="text-5xl font-extrabold text-brand" id="final-score">--</div>
+                        <div class="text-sm text-stone-500 mt-2" id="score-evaluation">评估中...</div>
+                    </div>
+                </div>
+
+                <!-- Radar Chart (Right) -->
+                <div class="lg:col-span-7">
+                    <div class="chart-container flex items-center justify-center">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-stone-400 mt-4">图表展示各项指标的绝对实力得分 (满分100)</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Career Data -->
+        <section id="career-data" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h3 class="text-2xl font-bold text-stone-800 mb-4">💼 就业环境与薪资洞察</h3>
+            <p class="text-stone-600 mb-8 leading-relaxed">
+                <strong>数据说明：</strong> 本节对比了本科直接就业与浙工大硕士毕业后在长三角区域的预期薪资。展示了读研带来的直接经济转化率。虽然生物专业薪资上限不如计算机，但在杭州，浙工大的硕士文凭足以敲开医药研发、质量控制等核心岗位的大门。
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- Bar Chart -->
+                <div class="w-full">
+                    <div class="chart-container">
+                        <canvas id="salaryBarChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Insights Text -->
+                <div class="space-y-6">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-accent">
+                        <h4 class="font-bold text-lg mb-2">📊 就业率 (预估 85%+)</h4>
+                        <p class="text-stone-600 text-sm">浙工大在浙江省内认可度极高，校友资源丰富。如果愿意去杭州的大型药企（如贝达药业、华东医药、泰格医药等）从事工艺工程师、QC/QA、临床监查员(CRA)，就业是不愁的。纯研发岗可能竞争激烈，但工艺和生产管理岗需求大。</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border-l-4 border-brand">
+                        <h4 class="font-bold text-lg mb-2">💰 未来薪资 (首年 8k-13k/月)</h4>
+                        <p class="text-stone-600 text-sm">相较于本科生通常只能做销售或基础化验员（4k-6k），浙工大硕士起薪在杭州普遍能达到 8000-12000 元/月，部分拿到核心研发岗的能到 15k。结合杭州的人才补贴政策（生活补贴、租房补贴），起步阶段生活质量有保障。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Life, PhD & Dating -->
+        <section id="life-prospects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-12">
+            <h3 class="text-2xl font-bold text-stone-800 mb-4">🌟 深造、体验与生活前景</h3>
+            <p class="text-stone-600 mb-8 leading-relaxed">
+                <strong>模块说明：</strong> 读研不仅仅是为了工作，更是人生黄金阶段的体验。本节探讨了浙工大的校园生活、继续读博深造的机会，以及对于未来成家立业（婚恋社交）的潜在环境。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- PhD -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🔬</div>
+                    <h4 class="text-xl font-bold text-stone-800 mb-3">读博与海外深造</h4>
+                    <ul class="text-stone-600 text-sm space-y-2">
+                        <li>✔️ <strong>平台支撑：</strong> 浙工大化工/生物工程学科实力强劲，有博士点，重点实验室资源多。</li>
+                        <li>✔️ <strong>导师资源：</strong> 很多导师有海外背景，若硕士期间产出良好，导师推荐去海外（或国内985）读博的机会很多。</li>
+                        <li>✔️ <strong>直博机会：</strong> 校内硕博连读通道顺畅，对科研感兴趣可作为跳板。</li>
+                    </ul>
+                </div>
+
+                <!-- Life -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">🍃</div>
+                    <h4 class="text-xl font-bold text-stone-800 mb-3">就读体验与感受</h4>
+                    <ul class="text-stone-600 text-sm space-y-2">
+                        <li>✔️ <strong>硬件设施：</strong> 屏峰校区（大概率）环境极佳，依山傍水，硬件设施在省属高校中名列前茅。</li>
+                        <li>✔️ <strong>城市资源：</strong> 杭州是新一线城市，包容性强，周末看展、听Live、打卡西湖，体验远优于三四线城市。</li>
+                        <li>⚠️ <strong>科研压力：</strong> 生物学实验多，俗称“生化环材”，做实验经常早出晚归，需要有吃苦的心理准备。</li>
+                    </ul>
+                </div>
+
+                <!-- Dating -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-shadow">
+                    <div class="text-4xl mb-4">❤️</div>
+                    <h4 class="text-xl font-bold text-stone-800 mb-3">潜在婚恋对象与社交</h4>
+                    <ul class="text-stone-600 text-sm space-y-2">
+                        <li>✔️ <strong>理工科优势：</strong> 工大整体男女比例悬殊（男多女少），作为女生在工科院校相对受欢迎。</li>
+                        <li>✔️ <strong>校友质量：</strong> 周围同学多为未来江浙沪一带的工程师、程序员或技术骨干，人际圈层较为优质且稳定。</li>
+                        <li>✔️ <strong>留杭概率：</strong> 杭州吸引了大量高学历年轻人，毕业后留杭发展，择偶面宽广且质量较高。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Conclusion Box -->
+            <div class="mt-10 bg-stone-900 text-white p-8 rounded-2xl shadow-lg relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold mb-3 text-brand-light">💡 综合报考建议 (Verdict)</h3>
+                    <p class="text-stone-300 leading-relaxed mb-4">
+                        考虑到您表妹从赣南师范大学出发，报考浙江工业大学的生物学硕士是一个<strong>“性价比极高且非常理性”</strong>的选择。虽然不是985/211，但浙工大在长三角的就业号召力极强。考试难度属于“努力跳一跳能够得着”的范围，既避开了神仙打架的名校，又实现了地域和平台的大幅跨越。
+                    </p>
+                    <p class="text-stone-300 font-bold">
+                        核心建议：如果她愿意留在江浙沪发展，且不排斥进入医药研发/工艺控制行业，强烈推荐报考。
+                    </p>
+                </div>
+                <!-- Decorative Element -->
+                <div class="absolute -right-10 -bottom-10 text-9xl opacity-10">🚀</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-100 py-8 text-center text-stone-500 text-sm">
+        <p>© 2026 Interactive Analysis Dashboard. Crafted for decision making.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Data Definition
+            // Raw scores out of 100 representing the absolute quality/feasibility of each metric for this specific scenario.
+            const metricsData = [
+                { id: 'difficulty', label: '上岸可行性', score: 75, defaultWeight: 20, desc: '相较名校难度适中，努力可达' },
+                { id: 'employment', label: '行业就业率', score: 85, defaultWeight: 15, desc: '省内医药企业认可度极高' },
+                { id: 'salary', label: '预期薪资增幅', score: 70, defaultWeight: 15, desc: '起薪8-12k，非暴利但安稳' },
+                { id: 'environment', label: '产业地域优势', score: 90, defaultWeight: 15, desc: '杭州医药产业集群庞大' },
+                { id: 'phd', label: '读博深造概率', score: 78, defaultWeight: 10, desc: '重点实验室多，海外跳板良' },
+                { id: 'life', label: '就读与城市体验', score: 88, defaultWeight: 15, desc: '硬件好，新一线城市生活丰富' },
+                { id: 'dating', label: '婚恋社交前景', score: 82, defaultWeight: 10, desc: '工科男多，留杭优质青年多' }
+            ];
+
+            let currentWeights = metricsData.map(m => m.defaultWeight);
+
+            // 2. DOM Elements Generation (Sliders)
+            const slidersContainer = document.getElementById('sliders-container');
+            
+            metricsData.forEach((metric, index) => {
+                const sliderRow = document.createElement('div');
+                sliderRow.className = 'flex flex-col gap-1';
+                sliderRow.innerHTML = `
+                    <div class="flex justify-between text-sm">
+                        <span class="font-medium text-stone-700">${metric.label}</span>
+                        <span class="text-brand font-bold"><span id="val-${index}">${metric.defaultWeight}</span>%</span>
+                    </div>
+                    <input type="range" min="0" max="40" value="${metric.defaultWeight}" data-index="${index}" class="weight-slider">
+                    <div class="text-xs text-stone-400">${metric.desc} (基础分: ${metric.score})</div>
+                `;
+                slidersContainer.appendChild(sliderRow);
+            });
+
+            // 3. Calculation Logic
+            const finalScoreEl = document.getElementById('final-score');
+            const scoreEvalEl = document.getElementById('score-evaluation');
+
+            function calculateAndDisplayScore() {
+                // Normalize weights if they don't add up to 100
+                const totalWeight = currentWeights.reduce((a, b) => a + b, 0);
+                let normalizedWeights = currentWeights;
+                
+                if (totalWeight === 0) {
+                    normalizedWeights = currentWeights.map(() => 100 / currentWeights.length); // Avoid Div/0
+                } else {
+                    normalizedWeights = currentWeights.map(w => (w / totalWeight) * 100);
+                }
+
+                // Calculate weighted score
+                let score = 0;
+                metricsData.forEach((metric, idx) => {
+                    score += metric.score * (normalizedWeights[idx] / 100);
+                });
+
+                const finalResult = score.toFixed(1);
+                finalScoreEl.innerText = finalResult;
+
+                // Update Evaluation Text
+                if (finalResult >= 85) {
+                    scoreEvalEl.innerText = "极力推荐：完美契合个人诉求";
+                    scoreEvalEl.className = "text-sm mt-2 font-bold text-accent";
+                } else if (finalResult >= 75) {
+                    scoreEvalEl.innerText = "性价比高：非常值得报考的选择";
+                    scoreEvalEl.className = "text-sm mt-2 font-bold text-brand";
+                } else if (finalResult >= 60) {
+                    scoreEvalEl.innerText = "中规中矩：作为保底或稳妥选择";
+                    scoreEvalEl.className = "text-sm mt-2 font-bold text-yellow-600";
+                } else {
+                    scoreEvalEl.innerText = "警惕：与当前看重的需求可能不符";
+                    scoreEvalEl.className = "text-sm mt-2 font-bold text-red-500";
+                }
+            }
+
+            // 4. Radar Chart Initialization
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            const radarChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: metricsData.map(m => m.label),
+                    datasets: [{
+                        label: '指标绝对实力得分',
+                        data: metricsData.map(m => m.score),
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)', // brand-light
+                        borderColor: 'rgba(79, 70, 229, 1)',     // brand
+                        pointBackgroundColor: 'rgba(16, 185, 129, 1)', // accent
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: {
+                                font: { family: "'PingFang SC', sans-serif", size: 12 },
+                                color: '#57534e'
+                            },
+                            ticks: { min: 40, max: 100, stepSize: 20, display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(41, 37, 36, 0.9)',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    return `绝对实力评估分: ${context.parsed.r} / 100`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 5. Bar Chart Initialization
+            const ctxBar = document.getElementById('salaryBarChart').getContext('2d');
+            const barChart = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['医药销售(本科)', '基层化验员(本科)', '工艺工程师(硕士)', 'QC/QA专员(硕士)', '研发助理研究员(硕士)'],
+                    datasets: [{
+                        label: '杭州地区平均月薪预估 (单位: 千元)',
+                        data: [5.5, 4.8, 10.5, 8.5, 12.0],
+                        backgroundColor: [
+                            'rgba(168, 162, 158, 0.6)', // stone-400
+                            'rgba(168, 162, 158, 0.6)',
+                            'rgba(79, 70, 229, 0.8)',   // brand
+                            'rgba(79, 70, 229, 0.8)',
+                            'rgba(16, 185, 129, 0.8)'   // accent
+                        ],
+                        borderRadius: 6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: '月薪 (k RMB)' },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { 
+                                // Wrap long labels
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if(label.length > 7) {
+                                        return label.substr(0, 7) + '\n' + label.substr(7);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: true, position: 'top' },
+                        tooltip: {
+                            backgroundColor: 'rgba(41, 37, 36, 0.9)',
+                            padding: 10
+                        }
+                    }
+                }
+            });
+
+            // 6. Event Listeners for Sliders
+            const sliders = document.querySelectorAll('.weight-slider');
+            sliders.forEach(slider => {
+                slider.addEventListener('input', (e) => {
+                    const idx = e.target.getAttribute('data-index');
+                    const val = parseInt(e.target.value);
+                    currentWeights[idx] = val;
+                    document.getElementById(`val-${idx}`).innerText = val;
+                    calculateAndDisplayScore();
+                });
+            });
+
+            // Reset Button
+            document.getElementById('resetWeightsBtn').addEventListener('click', () => {
+                metricsData.forEach((metric, index) => {
+                    currentWeights[index] = metric.defaultWeight;
+                    const slider = document.querySelector(`.weight-slider[data-index="${index}"]`);
+                    slider.value = metric.defaultWeight;
+                    document.getElementById(`val-${index}`).innerText = metric.defaultWeight;
+                });
+                calculateAndDisplayScore();
+            });
+
+            // Initial Calculation
+            calculateAndDisplayScore();
+        });
+    </script>
+</body>
+</html>
